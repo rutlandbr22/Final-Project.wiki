@@ -260,27 +260,28 @@ Setup Function
 
 The setup() function prepares the relay pins as outputs and the button pins as pull-up inputs. The relays are initially set to LOW, meaning they start turned off.
 
-( Serial.begin(9600);
+ Serial.begin(9600);
 
 if (!accel.begin()) {
 
    Serial.println("No ADXL345 detected!");
 
-   while (1); )
+   while (1); 
 
+}
 
 
 This starts the Serial Monitor and checks that the accelerometer is connected. If the ADXL345 is not detected, the program stops so the user knows there is a wiring or sensor problem.
 
 Button and Relay Logic
 
-if (lastButton1State == HIGH && button1State == LOW) {
+* if (lastButton1State == HIGH && button1State == LOW) {
 
-  relay1State = !relay1State;
+* relay1State = !relay1State;
 
-  digitalWrite(relayPin1, relay1State ? HIGH : LOW);
+* digitalWrite(relayPin1, relay1State ? HIGH : LOW);
 
-  delay(50);
+* delay(50); 
 
 }
 
@@ -288,25 +289,27 @@ This section checks if the button was pressed. When the button changes from not 
 
 Accelerometer Magnitude Calculation
 
-float magnitude = sqrt(pow(event.acceleration.x, 2) + 
+* float magnitude = sqrt(pow(event.acceleration.x, 2) + 
 
-                       pow(event.acceleration.y, 2) + 
+                       * pow(event.acceleration.y, 2) + 
 
-                       pow(event.acceleration.z, 2));
+                       * pow(event.acceleration.z, 2));
 
 This calculates the total acceleration magnitude from the x, y, and z axes. Instead of relying on only one sensor direction, this method considers the total motion of the bike.
 
 Brake Light Logic
 
-if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
+* if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
 
-  digitalWrite(accelLedPin, HIGH);
+  * digitalWrite(accelLedPin, HIGH);
 
-} else {
+* } else {
 
-  digitalWrite(accelLedPin, LOW);
+ *  digitalWrite(accelLedPin, LOW);
 
 }
+
+
 
 This logic turns the brake light LED on when the bike is close to a stationary acceleration value or when the measured acceleration is decreasing. The value 9.8 m/s² represents the approximate acceleration due to gravity, and the 0.8 range accounts for sensor noise and small vibrations.
 
