@@ -42,8 +42,8 @@ Sensors
 
 Microcontroller
 
-* Arduino-compatible board
-* Processes sensor data and executes logic
+* RedBoard compatible with Arduino Uno
+* Processes sensor data, runs code natively, and outputs to LEDs and relays
 
 Outputs
 
