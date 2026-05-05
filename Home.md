@@ -222,49 +222,35 @@ This starts the Serial Monitor and checks that the accelerometer is connected. I
 
 Button and Relay Logic
 
-* if (lastButton1State == HIGH && button1State == LOW) {
+ handleButton(buttonPin1, lastButton1State, relay1State, relayPin1);
+ handleButton(buttonPin2, lastButton2State, relay2State, relayPin2);
 
-* relay1State = !relay1State;
+void handleButton(int bPin, bool &lastState, bool &rState, int rPin) {
+  bool currentState = digitalRead(bPin);
+  if (lastState == HIGH && currentState == LOW) {
+    rState = !rState;
+    digitalWrite(rPin, rState ? HIGH : LOW);
+    delay(50); // Debounce
+  }
+  lastState = currentState;
 
-* digitalWrite(relayPin1, relay1State ? HIGH : LOW);
-
-* delay(50); 
-
-}
-
-This section checks if the button was pressed. When the button changes from not pressed to pressed, the relay state flips. If the relay was off, it turns on. If it was on, it turns off. The short delay helps prevent button bounce.
-
-Accelerometer Magnitude Calculation
-
-* float magnitude = sqrt(pow(event.acceleration.x, 2) + 
-
-                       * pow(event.acceleration.y, 2) + 
-
-                       * pow(event.acceleration.z, 2));
-
-This calculates the total acceleration magnitude from the x, y, and z axes. Instead of relying on only one sensor direction, this method considers the total motion of the bike.
-
-Brake Light Logic
-
-* if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
-
-  * digitalWrite(accelLedPin, HIGH);
-
-* } else {
-
- *  digitalWrite(accelLedPin, LOW);
-
-}
+This takes in the signal of a button press and stores it. This is then passed on to the relay based on the state of HIGH, lights on, or state LOW, lights off.
 
 
+Accelerometer Logic
+if (abs(currentY) < 0.6) {
+    // ZONE 1: Stationary or Level
+    digitalWrite(accelLedPin, HIGH); 
+  } 
+  else if (currentY > 0.7) {
+    // ZONE 2: Positive Acceleration (or tilted one way)
+    digitalWrite(accelLedPin, LOW);  
+  } 
+ 
 
-This logic turns the brake light LED on when the bike is close to a stationary acceleration value or when the measured acceleration is decreasing. The value 9.8 m/s² represents the approximate acceleration due to gravity, and the 0.8 range accounts for sensor noise and small vibrations.
-
-* Serial Monitor Output
-* Serial.print("Mag: "); 
-* Serial.println(magnitude);
-
-This prints the magnitude of the acceleration to the Serial Monitor. This was useful during testing because it helped the group understand how the sensor responded when the bike was stationary, moving, or slowing down.
+  lastY = currentY;
+  delay(30); 
+Due to complications in attempting to use multiple axes to minimize any false readings from a bike moving side to side when riding we moved towards a simple hard code. Instead we found the static reading was around .45 to .53. So stationary is set at .6 or lower, triggering the light, and moving is set at .7, turning off the light. This gives a buffer when stopping and starting to move.
 
 ## Assembly Instructions
 
