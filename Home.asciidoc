@@ -23,6 +23,7 @@ The final system successfully demonstrated the ability to detect braking events 
 ## Design Description
 
 ### Bicycle Design
+
 <img width="1500" height="2000" alt="IMG_9763" src="https://github.com/user-attachments/assets/ddffd8a8-c10a-46df-a65f-a02aaad8aaef" />
 
 ### System Overview
@@ -71,6 +72,7 @@ Key Connections:
 * > Brake light → Pin 9
 
 #### Schematic
+
 <img width="892" height="626" alt="Schematic 1" src="https://github.com/user-attachments/assets/2a488b02-b2a5-4037-b318-237d7ce5ec1c" />
 
 
