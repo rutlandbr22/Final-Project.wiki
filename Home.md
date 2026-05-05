@@ -71,7 +71,7 @@ Key Connections:
 * LED output:
 * > Brake light → Pin 9
 
-#### Schematic
+### Schematic
 
 <img width="892" height="626" alt="Schematic 1" src="https://github.com/user-attachments/assets/2a488b02-b2a5-4037-b318-237d7ce5ec1c" />
 
@@ -251,13 +251,13 @@ Setup Function
 
 The setup() function prepares the relay pins as outputs and the button pins as pull-up inputs. The relays are initially set to LOW, meaning they start turned off.
 
- Serial.begin(9600);
+ * Serial.begin(9600);
 
-if (!accel.begin()) {
+* if (!accel.begin()) {
 
-   Serial.println("No ADXL345 detected!");
+  * Serial.println("No ADXL345 detected!");
 
-   while (1); 
+  * while (1); 
 
 }
 
@@ -304,9 +304,83 @@ Brake Light Logic
 
 This logic turns the brake light LED on when the bike is close to a stationary acceleration value or when the measured acceleration is decreasing. The value 9.8 m/s² represents the approximate acceleration due to gravity, and the 0.8 range accounts for sensor noise and small vibrations.
 
-Serial Monitor Output
-Serial.print("Mag: "); 
-Serial.println(magnitude);
+* Serial Monitor Output
+* Serial.print("Mag: "); 
+* Serial.println(magnitude);
 
-This prints the acceleration magnitude to the Serial Monitor. This was useful during testing because it helped the group understand how the sensor responded when the bike was stationary, moving, or slowing down.
+This prints the magnitude of the acceleration to the Serial Monitor. This was useful during testing because it helped the group understand how the sensor responded when the bike was stationary, moving, or slowing down.
+
+## Assembly Instructions
+
+1. Mount accelerometer securely on bike frame
+2. Connect I2C wires to Arduino
+3. Wire LEDs to output pins with resistors
+4. Connect relay modules to control pins
+5. Attach push buttons with pull-up configuration
+6. Upload code to Arduino
+7. Power system using battery pack
+
+## Testing Description
+
+### Test Equipment
+
+* Arduino IDE Serial Monitor
+* Multimeter (for verifying voltage)
+* Bike test environment (real-world riding)
+* Power supply (battery pack)
+
+### Test Procedures
+
+1. Sensor Calibration Test
+
+* Observe raw Y-axis values while:
+* > stationary
+* > moving
+* > braking
+* Record baseline vs braking values
+
+2. Sensitivity Testing
+
+* Adjust threshold values:
+* > 0.3 → too sensitive
+* > 0.7 → optimal
+* > 1.2 → too insensitive
+* Evaluate LED response
+
+3. Noise Filtering Test
+
+* Compare:
+* > no averaging
+* > 5-sample average
+* > 10-sample average
+* Determine best smoothing level
+
+4. Brake Activation Test
+
+* Ride bike and apply brakes
+* Confirm LED activates consistently
+
+5. Relay Function Test
+
+* Press buttons manually
+* Verify correct ON/OFF behavior
+
 ## Testing Results
+
+### Brake Detection
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Condition | LED Behavior
+-- | --
+Stationary | OFF
+Small bumps | OFF (filtered)
+Moderate brake | ON
+Hard brake | ON (consistent)
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+### Sensitivity Tuning
+
+### Filtering Results
