@@ -54,6 +54,19 @@ User Inputs
 
 * Push buttons (manual override for relays)
 
+### Circuit Design
+
+Key Connections:
+
+* Accelerometer connected via I2C (SDA/SCL)
+* Relay pins:
+* > Relay 1 → Pin 2
+* > Relay 2 → Pin 3
+Button inputs:
+Button 1 → Pin 4
+Button 2 → Pin 6
+LED output:
+Brake light → Pin 9
 #### Schematic
 <img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
 
