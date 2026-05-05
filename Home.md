@@ -10,9 +10,6 @@ Group Members:
 
 Date: 4/23/26
 
-## Schematic
-<img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
-
 
 
 ## Summary 
@@ -22,3 +19,7 @@ The purpose of this project was to design and implement an electronic system cap
 The system operates by reading acceleration data from an onboard sensor and processing it through a microcontroller to determine when the bike is braking. When a sufficient deceleration is detected, the brake lights are activated. Additional relay-controlled outputs allow manual control of lighting features.
 
 The final system successfully demonstrated the ability to detect braking events and activate LEDs in real time. Sensitivity adjustments and signal filtering were required to ensure reliable performance under real riding conditions.
+
+## Schematic
+<img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
+
