@@ -111,7 +111,9 @@ int accelLedPin = 9;
 
 float lastMagnitude = 0;
 
-void setup() {
+void setup() 
+
+{
 
   pinMode(relayPin1, OUTPUT);
 
@@ -129,7 +131,8 @@ void setup() {
 
   Serial.begin(9600);
 
-  if (!accel.begin()) {
+  if (!accel.begin()) 
+{
 
     Serial.println("No ADXL345 detected!");
 
@@ -139,7 +142,9 @@ void setup() {
 
 }
 
-void loop() {
+void loop() 
+
+{
 
   sensors_event_t event;
 
@@ -151,7 +156,9 @@ void loop() {
 
   int button2State = digitalRead(buttonPin2);
 
-  if (lastButton1State == HIGH && button1State == LOW) {
+  if (lastButton1State == HIGH && button1State == LOW) 
+
+{
 
     relay1State = !relay1State;
 
@@ -163,7 +170,9 @@ void loop() {
 
   lastButton1State = button1State;
 
-  if (lastButton2State == HIGH && button2State == LOW) {
+  if (lastButton2State == HIGH && button2State == LOW)
+
+ {
 
     relay2State = !relay2State;
 
