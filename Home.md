@@ -260,15 +260,15 @@ Setup Function
 
 The setup() function prepares the relay pins as outputs and the button pins as pull-up inputs. The relays are initially set to LOW, meaning they start turned off.
 
-Serial.begin(9600);
+( Serial.begin(9600);
 
 if (!accel.begin()) {
 
    Serial.println("No ADXL345 detected!");
 
-   while (1);
+   while (1); )
 
-}
+
 
 This starts the Serial Monitor and checks that the accelerometer is connected. If the ADXL345 is not detected, the program stops so the user knows there is a wiring or sensor problem.
 
