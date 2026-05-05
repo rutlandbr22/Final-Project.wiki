@@ -78,130 +78,86 @@ Key Connections:
 
 ## Code
 
-`#include <Wire.h>
-
+#include <Wire.h>
 #include <Adafruit_Sensor.h>
-
 #include <Adafruit_ADXL345_U.h>
 
-Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified();
+Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified(12345);
 
-// Set 1: Pins and States
-
-int relayPin1 = 2;
-
-int buttonPin1 = 4;
+//Relay & Button Pins
+const int relayPin1 = 2;
+const int buttonPin1 = 4;
+const int relayPin2 = 3;
+const int buttonPin2 = 6;
 
 bool relay1State = false;
-
 bool lastButton1State = HIGH;
-
-// Set 2: Pins and States
-
-int relayPin2 = 3;
-
-int buttonPin2 = 6;
-
 bool relay2State = false;
-
 bool lastButton2State = HIGH;
 
-// Accelerometer LED
-
-int accelLedPin = 9;
-
-float lastMagnitude = 0;
+//Accelerometer LED (Pin 9)
+const int accelLedPin = 9;
+float lastY = 0;
+float threshold = 0.6; // Using your value of 4.0
 
 void setup() {
-
+  Serial.begin(9600); // Initialize Serial Monitor
+  
   pinMode(relayPin1, OUTPUT);
-
   pinMode(buttonPin1, INPUT_PULLUP);
-
-  digitalWrite(relayPin1, LOW);
-
   pinMode(relayPin2, OUTPUT);
-
   pinMode(buttonPin2, INPUT_PULLUP);
-
+  pinMode(accelLedPin, OUTPUT);
+  
+  digitalWrite(relayPin1, LOW);
   digitalWrite(relayPin2, LOW);
 
-  pinMode(accelLedPin, OUTPUT);
-
-  Serial.begin(9600);
-
-  if (!accel.begin()) {
-
-    Serial.println("No ADXL345 detected!");
-
-    while (1);
-
+  if(!accel.begin()) {
+    Serial.println("ADXL345 not detected. Check wiring!");
+    while(1); 
   }
-
+  Serial.println("System Initialized...");
 }
 
 void loop() {
-
   sensors_event_t event;
-
   accel.getEvent(&event);
 
-  // --- PART 1: BUTTON & RELAY LOGIC ---
+  //--- 1. Relay Toggle Logic ---
+  handleButton(buttonPin1, lastButton1State, relay1State, relayPin1);
+  handleButton(buttonPin2, lastButton2State, relay2State, relayPin2);
 
-  int button1State = digitalRead(buttonPin1);
+  //--- 2. Y-Axis LED Logic with "Else If" ---
+  float currentY = event.acceleration.y;
 
-  int button2State = digitalRead(buttonPin2);
+  //Print to Serial Monitor for debugging
+  Serial.print("Y-Axis: ");
+  Serial.println(currentY);
 
-  if (lastButton1State == HIGH && button1State == LOW) {
+  if (abs(currentY) < 0.6) {
+    //ZONE 1: Stationary or Level
+    digitalWrite(accelLedPin, HIGH); 
+  } 
+  else if (currentY > 0.7) {
+    // ZONE 2: Positive Acceleration (or tilted one way)
+    digitalWrite(accelLedPin, LOW);  
+  } 
+ 
 
-    relay1State = !relay1State;
+  lastY = currentY;
+  delay(30); 
+}
 
-    digitalWrite(relayPin1, relay1State ? HIGH : LOW);
-
-    delay(50); 
-
+//Reusable button handler
+void handleButton(int bPin, bool &lastState, bool &rState, int rPin) {
+  bool currentState = digitalRead(bPin);
+  if (lastState == HIGH && currentState == LOW) {
+    rState = !rState;
+    digitalWrite(rPin, rState ? HIGH : LOW);
+    delay(50); // Debounce
   }
-
-  lastButton1State = button1State;
-
-  if (lastButton2State == HIGH && button2State == LOW) {
-
-    relay2State = !relay2State;
-
-    digitalWrite(relayPin2, relay2State ? HIGH : LOW);
-
-    delay(50);
-
-  }
-
-  lastButton2State = button2State;
-
-  // --- PART 2: ACCELEROMETER LED LOGIC ---
-
-  float magnitude = sqrt(pow(event.acceleration.x, 2) + 
-
-                         pow(event.acceleration.y, 2) + 
-
-                         pow(event.acceleration.z, 2));
-
-  if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
-
-    digitalWrite(accelLedPin, HIGH);
-
-  } else {
-
-    digitalWrite(accelLedPin, LOW);
-  }
-
-  lastMagnitude = magnitude;
-
-  Serial.print("Mag: "); 
-
-  Serial.println(magnitude);
-  
-  delay(100); 
-
-}`
+  lastState = currentState;
+}
 
 ## Code Explanation
 
