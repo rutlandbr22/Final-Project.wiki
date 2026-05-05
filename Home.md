@@ -187,11 +187,11 @@ void loop()
 
   // --- PART 2: ACCELEROMETER LED LOGIC ---
 
-  float magnitude = sqrt(pow(event.acceleration.x, 2)  
+  float magnitude = sqrt(pow(event.acceleration.x, 2) +
 
-                         + pow(event.acceleration.y, 2)  
+                          pow(event.acceleration.y, 2) +
 
-                         + pow(event.acceleration.z, 2));
+                          pow(event.acceleration.z, 2));
 
   if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
 
