@@ -367,20 +367,72 @@ This prints the magnitude of the acceleration to the Serial Monitor. This was us
 
 ## Testing Results
 
-### Brake Detection
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Condition | LED Behavior
--- | --
-Stationary | OFF
-Small bumps | OFF (filtered)
-Moderate brake | ON
-Hard brake | ON (consistent)
+Brake Detection
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-### Sensitivity Tuning
+Sensitivity Tuning
 
-### Filtering Results
+Filtering Results
+
+### Test Results Discussion
+
+The system performs best when a balance is achieved between responsiveness and noise filtering. A threshold value of approximately 0.7 provided reliable brake detection without false triggering due to road vibrations.
+
+The moving average filter significantly improved performance by smoothing out rapid fluctuations in sensor readings. However, increasing the number of samples too much caused delays in brake detection, which is undesirable for safety applications.
+
+The system is capable of:
+
+* Detecting real braking events
+* Ignoring minor vibrations
+* Activating lights in real time
+
+Limitations include:
+
+* Sensitivity depends heavily on sensor orientation
+* Extreme road conditions may still introduce noise
+* System requires calibration for different bikes
+
+### Design Decision Discussion
+
+Several important design decisions were made during development:
+
+1. Use of Accelerometer
+
+Chosen over mechanical switches because:
+
+* Allows automatic detection
+* More adaptable to different riding conditions
+
+2. Moving Average Filter
+
+Implemented to:
+
+* Reduce vibration noise
+* Improve reliability
+
+Tradeoff:
+
+* Increased delay in response
+
+3. Threshold-Based Detection
+
+Used instead of full PID control because:
+
+* Simpler implementation
+* Easier to tune experimentally
+
+4. Relay Integration
+
+Added for:
+
+* Expandability (future lights, signals)
+* Isolation of high-power circuits
+
+5. Button Overrides
+
+* Allows manual control, improving usability and testing capability
+
+## Conclusion
+
+This project successfully demonstrated the design and implementation of a smart bike signaling system using sensor-based detection and microcontroller processing. The system can detect braking events and activate lights in real time, improving rider visibility and safety.
+
+Through testing and iteration, the system was refined to balance sensitivity and noise filtering. The final design provides a reliable and adaptable solution that can be further expanded with additional features such as turn signal automation.
