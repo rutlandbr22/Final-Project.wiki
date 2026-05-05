@@ -216,47 +216,47 @@ void loop()
 
 Libraries
 
-#include <Wire.h>
+* #include <Wire.h>
 
-#include <Adafruit_Sensor.h>
+* #include <Adafruit_Sensor.h>
 
-#include <Adafruit_ADXL345_U.h>
+* #include <Adafruit_ADXL345_U.h>
 
 These libraries allow the Arduino to communicate with the ADXL345 accelerometer. The Wire.h library supports I2C communication, while the Adafruit libraries allow the Arduino to read acceleration data from the sensor.
 
 Accelerometer Setup
 
-Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified();
+* Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified();
 
 This creates the accelerometer object used throughout the code. The object allows the Arduino to collect acceleration readings from the sensor.
 
 Relay and Button Variables
 
-int relayPin1 = 2;
+* int relayPin1 = 2;
 
-int buttonPin1 = 4;
+* int buttonPin1 = 4;
 
-bool relay1State = false;
+* bool relay1State = false;
 
-bool lastButton1State = HIGH;
+* bool lastButton1State = HIGH;
 
 This section assigns pins and stores the state of the first relay and button. The same setup is repeated for the second relay and button. The buttons are used to manually toggle the relay outputs on and off.
 
 Brake Light LED Variable
 
-int accelLedPin = 9;
+* int accelLedPin = 9;
 
-float lastMagnitude = 0;
+* float lastMagnitude = 0;
 
 Pin 9 is used for the brake light LED. The variable lastMagnitude stores the previous acceleration magnitude so the code can compare the current movement to the last movement.
 
 Setup Function
 
-pinMode(relayPin1, OUTPUT);
+* pinMode(relayPin1, OUTPUT);
 
-pinMode(buttonPin1, INPUT_PULLUP);
+* pinMode(buttonPin1, INPUT_PULLUP);
 
-digitalWrite(relayPin1, LOW);
+* digitalWrite(relayPin1, LOW);
 
 The setup() function prepares the relay pins as outputs and the button pins as pull-up inputs. The relays are initially set to LOW, meaning they start turned off.
 
