@@ -20,6 +20,14 @@ The system operates by reading acceleration data from an onboard sensor and proc
 
 The final system successfully demonstrated the ability to detect braking events and activate LEDs in real time. Sensitivity adjustments and signal filtering were required to ensure reliable performance under real riding conditions.
 
-## Schematic
+
+## Design Description
+
+### Wiring
+
+#### Schematic
 <img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
+
+### Code
+
 
