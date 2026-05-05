@@ -26,8 +26,33 @@ The final system successfully demonstrated the ability to detect braking events 
 ### Bicycle Design
 <img width="1500" height="2000" alt="IMG_9763" src="https://github.com/user-attachments/assets/ddffd8a8-c10a-46df-a65f-a02aaad8aaef" />
 
+### System Overview
 
-### Wiring
+The system follows a standard engineering pipeline:
+
+* Sensor → Signal Processing → Decision Logic → Output (LEDs/Relays)
+
+### Hardware Components
+
+Sensors
+
+* Adafruit ADXL345 Accelerometer
+* Measures acceleration in 2 axes
+* Used primarily for detecting braking (y-axis deceleration)
+
+Microcontroller
+
+* Arduino-compatible board
+* Processes sensor data and executes logic
+
+Outputs
+
+* LEDs (brake lights)
+* Relay modules (for expanded lighting control)
+
+User Inputs
+
+* Push buttons (manual override for relays)
 
 #### Schematic
 <img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
