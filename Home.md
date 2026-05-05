@@ -204,73 +204,98 @@ void loop() {
 
 ## Code Explanation
 
-### Libraries
+Libraries
 
 #include <Wire.h>
+
 #include <Adafruit_Sensor.h>
+
 #include <Adafruit_ADXL345_U.h>
 
 These libraries allow the Arduino to communicate with the ADXL345 accelerometer. The Wire.h library supports I2C communication, while the Adafruit libraries allow the Arduino to read acceleration data from the sensor.
 
-### Accelerometer Setup
+Accelerometer Setup
 
 Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified();
 
 This creates the accelerometer object used throughout the code. The object allows the Arduino to collect acceleration readings from the sensor.
 
-### Relay and Button Variables
+Relay and Button Variables
 
 int relayPin1 = 2;
+
 int buttonPin1 = 4;
+
 bool relay1State = false;
+
 bool lastButton1State = HIGH;
 
 This section assigns pins and stores the state of the first relay and button. The same setup is repeated for the second relay and button. The buttons are used to manually toggle the relay outputs on and off.
 
-### Brake Light LED Variable
+Brake Light LED Variable
 
 int accelLedPin = 9;
+
 float lastMagnitude = 0;
 
 Pin 9 is used for the brake light LED. The variable lastMagnitude stores the previous acceleration magnitude so the code can compare the current movement to the last movement.
 
-### Setup Function
+Setup Function
 
 pinMode(relayPin1, OUTPUT);
+
 pinMode(buttonPin1, INPUT_PULLUP);
+
 digitalWrite(relayPin1, LOW);
 
 The setup() function prepares the relay pins as outputs and the button pins as pull-up inputs. The relays are initially set to LOW, meaning they start turned off.
 
 Serial.begin(9600);
+
 if (!accel.begin()) {
-  Serial.println("No ADXL345 detected!");
-  while (1);
+
+   Serial.println("No ADXL345 detected!");
+
+   while (1);
+
 }
 
 This starts the Serial Monitor and checks that the accelerometer is connected. If the ADXL345 is not detected, the program stops so the user knows there is a wiring or sensor problem.
 
 Button and Relay Logic
+
 if (lastButton1State == HIGH && button1State == LOW) {
+
   relay1State = !relay1State;
+
   digitalWrite(relayPin1, relay1State ? HIGH : LOW);
-  delay(50); 
+
+  delay(50);
+
 }
 
 This section checks if the button was pressed. When the button changes from not pressed to pressed, the relay state flips. If the relay was off, it turns on. If it was on, it turns off. The short delay helps prevent button bounce.
 
 Accelerometer Magnitude Calculation
+
 float magnitude = sqrt(pow(event.acceleration.x, 2) + 
+
                        pow(event.acceleration.y, 2) + 
+
                        pow(event.acceleration.z, 2));
 
 This calculates the total acceleration magnitude from the x, y, and z axes. Instead of relying on only one sensor direction, this method considers the total motion of the bike.
 
 Brake Light Logic
+
 if (abs(magnitude - 9.8) < 0.8 || magnitude < lastMagnitude) {
+
   digitalWrite(accelLedPin, HIGH);
+
 } else {
+
   digitalWrite(accelLedPin, LOW);
+
 }
 
 This logic turns the brake light LED on when the bike is close to a stationary acceleration value or when the measured acceleration is decreasing. The value 9.8 m/s² represents the approximate acceleration due to gravity, and the 0.8 range accounts for sensor noise and small vibrations.
