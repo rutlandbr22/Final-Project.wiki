@@ -10,6 +10,11 @@ Group Members:
 
 Date: 4/23/26
 
+## Schematic
+<img width="889" height="632" alt="Wiring Schematic" src="https://github.com/user-attachments/assets/51b36bfb-784a-495f-8cc1-e15220dc7f8d" />
+
+
+
 ## Summary 
 
 The purpose of this project was to design and implement an electronic system capable of automatically activating brake lights and turn signals on a bicycle. The system uses an accelerometer and user inputs to detect motion changes and trigger LED outputs that improve rider visibility and safety.
