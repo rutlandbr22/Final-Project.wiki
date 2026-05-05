@@ -72,7 +72,8 @@ Key Connections:
 * > Brake light → Pin 9
 
 #### Schematic
-<img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
+<img width="892" height="626" alt="Schematic 1" src="https://github.com/user-attachments/assets/2a488b02-b2a5-4037-b318-237d7ce5ec1c" />
+
 
 ## Code
 
