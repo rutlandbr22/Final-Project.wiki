@@ -11,7 +11,7 @@ Group Members:
 Date: 4/23/26
 
 ## Schematic
-<img width="889" height="632" alt="Wiring Schematic" src="https://github.com/user-attachments/assets/51b36bfb-784a-495f-8cc1-e15220dc7f8d" />
+<img width="890" height="632" alt="Updated schematic" src="https://github.com/user-attachments/assets/07849e94-25c9-407f-be01-55e0e1026f90" />
 
 
 
