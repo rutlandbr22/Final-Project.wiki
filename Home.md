@@ -23,6 +23,10 @@ The final system successfully demonstrated the ability to detect braking events 
 
 ## Design Description
 
+### Bicycle Design
+<img width="1500" height="2000" alt="IMG_9763" src="https://github.com/user-attachments/assets/ddffd8a8-c10a-46df-a65f-a02aaad8aaef" />
+
+
 ### Wiring
 
 #### Schematic
